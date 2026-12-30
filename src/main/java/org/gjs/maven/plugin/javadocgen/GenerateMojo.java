@@ -75,6 +75,11 @@ public final class GenerateMojo extends GjsAbstractMojo {
     private String encoding;
 
 
+    /** Constructor que usa Maven para instanciar el Mojo. */
+    public GenerateMojo() {
+        super();
+    }
+
 	@Override
 	protected boolean getSkip() {
 		return skip;

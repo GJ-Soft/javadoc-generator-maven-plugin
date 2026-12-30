@@ -1,25 +1,37 @@
 # Generador de Javadoc para Maven
 
-Plugin Maven local, basado en JavaParser, que inserta plantillas Javadoc en los
+Plugin Maven, basado en JavaParser, que inserta plantillas Javadoc en los
 archivos Java que todavía no tienen documentación. No interpreta la lógica de
 negocio: utiliza marcadores TODO para completar a mano.
 
-## 1. Requisitos e instalación
+No es un plugin oficial de Apache.
 
-- JDK 21 o posterior (no basta con un JRE). Es el nivel que fija el POM padre.
+## 1. Requisitos
+
+- Java 21 o posterior para ejecutar Maven.
 - Maven 3.6.3 o posterior.
-- El POM padre `org.gjsoft.java.maven:gjs-java-maven-parent:1.0.0` y la librería
-  `gjs-maven-common-base`, que deben estar en el repositorio local o en uno accesible.
 
-Abre una terminal en la carpeta que contiene este pom.xml:
+El plugin está publicado en Maven Central con las coordenadas
+`org.gjsoft.java.maven:javadoc-generator-maven-plugin:1.0.0`, así que no hace falta
+instalar nada: Maven lo descarga la primera vez que se invoca.
+
+### Compilar desde el código fuente
+
+Para compilarlo hace falta un JDK 21 (no basta con un JRE). Abre una terminal en la
+carpeta que contiene este pom.xml:
 
 ```bash
 mvn clean install
 ```
 
-El plugin quedará en el repositorio Maven local con las coordenadas
-`org.gjsoft.java.maven:javadoc-generator-maven-plugin:1.0.0`.
-No es un plugin oficial de Apache.
+Las dependencias, entre ellas el POM padre `org.gjsoft.java.maven:gjs-java-maven-parent`,
+se descargan de Maven Central.
+
+### Licencia
+
+GNU General Public License, versión 3. Ver el fichero LICENSE.
+La licencia afecta al código del plugin, no a los proyectos en los que se ejecuta ni
+a los comentarios que inserta en ellos.
 
 ## 2. Ejecutar sin modificar el POM del proyecto destino
 
